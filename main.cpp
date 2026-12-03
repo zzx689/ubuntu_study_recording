@@ -1,8 +1,16 @@
 #include <iostream>
-using namespace;
+using namespace std;
+int main(int argc,char** argv)
+{
+	cout<<"hello SLAM"<<endl;
+}
+		
+		
+		
 
-int main(
 
-system("pause");
-retrun 0;
-)
+
+
+	
+
+
