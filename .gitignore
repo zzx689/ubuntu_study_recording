@@ -1,0 +1,7 @@
+build/
+*.o
+*.out
+out.jpg
+*.swp
+*.swo
+/main
