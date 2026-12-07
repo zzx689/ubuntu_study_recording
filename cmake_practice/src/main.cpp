@@ -16,3 +16,8 @@ int main() {
     std::cout << "saved out.jpg " << img.cols << "x" << img.rows << std::endl;
     return 0;
 }
+
+
+
+
+
