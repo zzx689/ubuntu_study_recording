@@ -51,3 +51,15 @@ wsl --shutdown
 - 读图 → 灰度 → 边缘检测的完整示例
 - CMake 多文件工程实践
 - 摄像头：WSL 不支持直接访问，需 `usbipd-win` 做 USB 直通，或改用 Windows 端 OpenCV
+
+
+## OpenCV + CMake + VSCode 环境搭建（Ubuntu 虚拟机版）
+
+2026-12-11 ｜ 详见 [opencv_cmake_tutorial](./opencv_cmake_tutorial/README.md)
+
+从 WSL 换到 VMware 虚拟机后重新搭了一遍 OpenCV C++ 开发环境，把踩过的坑整理成可复用的教程。
+
+- 环境：VMware Workstation Pro 17.6.3 + Ubuntu 22.04.5（Xorg）+ OpenCV 4.5.4 + CMake 3.22.1 + g++
+- 核心：`find_package(OpenCV REQUIRED)` 自动提供头文件路径与链接库，配合 `GLOB + foreach` 让每个 `.cpp` 自动生成一个可执行文件
+- 配置：`.vscode/` 四件套（settings / c_cpp_properties / tasks / launch），支持 F5 调试、Ctrl+Shift+B 生成，接近 Visual Studio 的操作习惯
+- 收录的坑：`void main()`、不存在的 `opencv2/geometry/2d.hpp`、`Can't initialize GTK backend`（任务不读 `.bashrc` 导致缺 `DISPLAY`）、`imread` 相对路径、`undefined reference`
